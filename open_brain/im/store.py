@@ -382,7 +382,7 @@ class IMStore:
             rows = conn.execute(
                 "SELECT * FROM messages "
                 "WHERE correlation_id = ? OR msg_id = ? "
-                "ORDER BY created_at ASC LIMIT ?",
+                "ORDER BY created_at ASC, rowid ASC LIMIT ?",
                 (correlation_id, correlation_id, limit),
             ).fetchall()
 
