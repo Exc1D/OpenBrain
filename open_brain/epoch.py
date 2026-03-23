@@ -246,16 +246,16 @@ def get_epoch(
         anchor_meta = json.loads(anchor_meta)
 
     return EpochRecord(
-        epoch_id=row[0],
-        window_start=row[1],
-        window_end=row[2],
+        epoch_id=str(row[0]),
+        window_start=row[1].isoformat() if hasattr(row[1], 'isoformat') else row[1],
+        window_end=row[2].isoformat() if hasattr(row[2], 'isoformat') else row[2],
         merkle_root=row[3],
         memory_count=row[4],
         leaf_hashes=json.loads(row[5]) if isinstance(row[5], str) else row[5],
         previous_epoch_root=row[6],
-        sealed_at=row[7],
+        sealed_at=row[7].isoformat() if hasattr(row[7], 'isoformat') else row[7],
         sealed_by=row[8],
-        anchored_at=row[9],
+        anchored_at=row[9].isoformat() if row[9] is not None and hasattr(row[9], 'isoformat') else row[9],
         anchor_metadata=anchor_meta,
     )
 
@@ -285,15 +285,15 @@ def list_epochs(limit: int = 50) -> List[Dict[str, Any]]:
         if isinstance(anchor_meta, str):
             anchor_meta = json.loads(anchor_meta)
         results.append({
-            "epoch_id": r[0],
-            "window_start": r[1],
-            "window_end": r[2],
+            "epoch_id": str(r[0]),
+            "window_start": r[1].isoformat() if hasattr(r[1], 'isoformat') else r[1],
+            "window_end": r[2].isoformat() if hasattr(r[2], 'isoformat') else r[2],
             "merkle_root": r[3],
             "memory_count": r[4],
             "previous_epoch_root": r[5],
-            "sealed_at": r[6],
+            "sealed_at": r[6].isoformat() if hasattr(r[6], 'isoformat') else r[6],
             "sealed_by": r[7],
-            "anchored_at": r[8],
+            "anchored_at": r[8].isoformat() if r[8] is not None and hasattr(r[8], 'isoformat') else r[8],
             "anchor_metadata": anchor_meta,
         })
     return results
@@ -439,12 +439,12 @@ def get_unanchored_epochs(limit: int = 50) -> List[Dict[str, Any]]:
 
     return [
         {
-            "epoch_id": r[0],
-            "window_start": r[1],
-            "window_end": r[2],
+            "epoch_id": str(r[0]),
+            "window_start": r[1].isoformat() if hasattr(r[1], 'isoformat') else r[1],
+            "window_end": r[2].isoformat() if hasattr(r[2], 'isoformat') else r[2],
             "merkle_root": r[3],
             "memory_count": r[4],
-            "sealed_at": r[5],
+            "sealed_at": r[5].isoformat() if hasattr(r[5], 'isoformat') else r[5],
         }
         for r in rows
     ]
@@ -484,8 +484,8 @@ def verify_epoch_chain(limit: int = 100) -> Dict[str, Any]:
             result["valid"] += 1
         else:
             result["broken"].append({
-                "epoch_id": epoch_id,
-                "window_start": window_start,
+                "epoch_id": str(epoch_id),
+                "window_start": window_start.isoformat() if hasattr(window_start, 'isoformat') else window_start,
                 "expected": expected_prev,
                 "actual": prev_root,
             })

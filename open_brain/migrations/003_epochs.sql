@@ -27,4 +27,4 @@ CREATE INDEX IF NOT EXISTS idx_epochs_merkle_root
 
 -- Grant read access to ob_reader, write access to ob_writer.
 GRANT SELECT ON epochs TO ob_reader;
-GRANT SELECT, INSERT ON epochs TO ob_writer;
+GRANT SELECT, INSERT, UPDATE ON epochs TO ob_writer;
